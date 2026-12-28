@@ -3,7 +3,7 @@ use dioxus::prelude::*;
 use crate::app::use_app;
 use crate::browser;
 use crate::catalog::{format_price, parse_price};
-use crate::costs::{Costs, Plan, Series, axis_step, costs};
+use crate::costs::{Costs, DAY, Plan, STEPS, Series, axis_step, costs, time_step, timestamp};
 use crate::views::{BackBar, Header};
 
 /// CSS class that gives a plan its colour.
@@ -20,9 +20,9 @@ pub fn CostPage() -> Element {
     let app = use_app();
     let prices = *app.prices.read();
     let costs = costs(&app.log.read(), &app.catalog.read(), &prices);
-    // Day whose totals are shown above the chart. The latest one until a day is tapped.
-    let mut picked = use_signal(|| None::<usize>);
-    let index = picked().unwrap_or(usize::MAX).min(costs.days.len().saturating_sub(1));
+    // Point in time whose totals are shown above the chart. The latest one until the chart is tapped.
+    let mut picked = use_signal(|| STEPS);
+    let index = picked();
 
     rsx! {
         Header { title: "Kosten" }
@@ -42,16 +42,16 @@ pub fn CostPage() -> Element {
             } else {
                 Verdict { series: costs.series.clone() }
                 div { class: "readout",
-                    p { "Bis {browser::day_label(&costs.days[index])}" }
+                    p { "Bis {time_label(costs.times[index])}" }
                     for line in &costs.series {
                         p { key: "{line.plan.label()}", class: class(line.plan),
                             "{line.plan.label()}"
-                            b { "{format_price(line.totals[index])} €" }
+                            b { "{format_price(line.points[index])} €" }
                         }
                     }
                 }
-                Chart { costs: costs.clone(), index, onpick: move |i| picked.set(Some(i)) }
-                p { class: "hint", "Tippe in die Grafik, um einen Tag zu sehen. Die Paketlinien beginnen beim Paketpreis und steigen nur mit Getränken, die nicht enthalten sind." }
+                Chart { costs: costs.clone(), index, onpick: move |i| picked.set(i) }
+                p { class: "hint", "Tippe in die Grafik, um einen Zeitpunkt zu sehen. Die Paketlinien beginnen beim Paketpreis und steigen nur mit Getränken, die nicht enthalten sind." }
                 h2 { "Tag für Tag" }
                 table {
                     thead { tr {
@@ -139,36 +139,42 @@ fn short_date(date: &str) -> String {
     format!("{}.{}.", date[8..10].trim_start_matches('0'), date[5..7].trim_start_matches('0'))
 }
 
+/// "Freitag, 1. Januar, 20:15 Uhr"
+fn time_label(minute: i64) -> String {
+    let time = timestamp(minute);
+    format!("{}, {} Uhr", browser::day_label(&time[..10]), &time[11..])
+}
+
 const WIDTH: f64 = 360.0;
 const HEIGHT: f64 = 270.0;
 const LEFT: f64 = 46.0;
-const RIGHT: f64 = 346.0;
+const RIGHT: f64 = 340.0;
 const TOP: f64 = 26.0;
 const BOTTOM: f64 = 242.0;
 
-/// Running totals in euros. The lines start on the left before the first drink, each day ends one step further.
+/// Running totals in euros. The lines start on the left with the first drink and end with the last.
 #[component]
 fn Chart(costs: Costs, index: usize, onpick: EventHandler<usize>) -> Element {
-    let Costs { days, series } = costs;
+    let Costs { times, series, .. } = costs;
     let max = series.iter().map(Series::end).max().unwrap_or(0);
     let step = axis_step(max);
     let top_value = step * max.div_ceil(step).max(1);
 
-    let width = (RIGHT - LEFT) / days.len() as f64;
-    let x = |day: usize| LEFT + width * day as f64;
+    let width = (RIGHT - LEFT) / STEPS as f64;
+    let x = |point: usize| LEFT + width * point as f64;
     let y = |cents: u32| BOTTOM - (BOTTOM - TOP) * f64::from(cents) / f64::from(top_value);
     let path = |line: &Series| {
-        let points = line.totals.iter().enumerate();
-        points.fold(format!("M{LEFT:.1} {:.1}", y(line.start)), |path, (i, total)| {
-            path + &format!("L{:.1} {:.1}", x(i + 1), y(*total))
+        let points = line.points.iter().enumerate();
+        points.fold(String::new(), |path, (i, total)| {
+            path + &format!("{}{:.1} {:.1}", if i == 0 { 'M' } else { 'L' }, x(i), y(*total))
         })
     };
-    // Height of a line at any point between two days.
+    // Height of a line at any place between two points.
     let height = |line: &Series, at: f64| {
         let position = (at - LEFT) / width;
-        let day = (position.max(0.0) as usize).min(days.len() - 1);
-        let from = if day == 0 { line.start } else { line.totals[day - 1] };
-        y(from) + (y(line.totals[day]) - y(from)) * (position - day as f64)
+        let point = (position.max(0.0) as usize).min(STEPS - 1);
+        let from = y(line.points[point]);
+        from + (y(line.points[point + 1]) - from) * (position - point as f64)
     };
     // Packages are named where they start, "Ohne Paket" where it ends, above or below their line. If another line
     // runs through both places the name is left out, the colour key above the chart still has it.
@@ -176,7 +182,7 @@ fn Chart(costs: Costs, index: usize, onpick: EventHandler<usize>) -> Element {
         let text_width = line.plan.label().len() as f64 * 7.5;
         let (left, own) = match line.plan {
             Plan::NoPackage => (RIGHT - 8.0 - text_width, y(line.end())),
-            _ => (LEFT + 6.0, y(line.start)),
+            _ => (LEFT + 6.0, y(line.points[0])),
         };
         let is_free = |baseline: &f64| {
             let (top, bottom) = (baseline - 14.0, baseline + 5.0);
@@ -185,9 +191,16 @@ fn Chart(costs: Costs, index: usize, onpick: EventHandler<usize>) -> Element {
         };
         [own - 9.0, own + 18.0].into_iter().find(is_free).map(|baseline| (left, baseline))
     };
-    // Dates sit under the end of their day, at most six of them, always including the last.
-    let every = days.len().div_ceil(6);
-    let marked_x = x(index + 1);
+    // Marks at round times. Midnight shows the date of the day that begins there.
+    let (from, to) = (times[0], times[STEPS]);
+    let every = time_step(to - from);
+    let marks = (from.div_euclid(every)..=to.div_euclid(every)).map(|i| i * every).filter(|time| *time >= from);
+    let marks = marks.map(|time| {
+        let label = timestamp(time);
+        let label = if time % DAY == 0 { short_date(&label) } else { label[11..].to_string() };
+        (LEFT + (RIGHT - LEFT) * (time - from) as f64 / (to - from) as f64, label)
+    });
+    let marked_x = x(index);
 
     rsx! {
         svg {
@@ -199,28 +212,31 @@ fn Chart(costs: Costs, index: usize, onpick: EventHandler<usize>) -> Element {
                 line { key: "g{value}", class: "grid", x1: LEFT, x2: RIGHT, y1: y(value), y2: y(value) }
                 text { x: LEFT - 8.0, y: y(value) + 4.5, text_anchor: "end", "{value / 100} €" }
             }
-            for (i, day) in days.iter().enumerate().filter(|(i, _)| (days.len() - 1 - i).is_multiple_of(every)) {
-                text { key: "d{i}", x: x(i + 1), y: BOTTOM + 19.0, text_anchor: if i + 1 == days.len() { "end" } else { "middle" }, "{short_date(day)}" }
+            for (x, label) in marks {
+                g { key: "t{x}",
+                    line { class: "grid", x1: x, x2: x, y1: BOTTOM, y2: BOTTOM + 5.0 }
+                    text { x, y: BOTTOM + 19.0, text_anchor: "middle", "{label}" }
+                }
             }
             line { class: "cursor", x1: marked_x, x2: marked_x, y1: TOP, y2: BOTTOM }
             for line in series.iter().rev() {
                 path { key: "p{line.plan.label()}", class: class(line.plan), d: path(line) }
             }
             for line in series.iter().rev() {
-                circle { key: "c{line.plan.label()}", class: class(line.plan), cx: marked_x, cy: y(line.totals[index]), r: 5 }
+                circle { key: "c{line.plan.label()}", class: class(line.plan), cx: marked_x, cy: y(line.points[index]), r: 5 }
             }
             for line in &series {
                 if let Some((x, y)) = name(line) {
                     text { key: "n{line.plan.label()}", class: "name", x, y, "{line.plan.label()}" }
                 }
             }
-            for i in 0..days.len() {
+            for i in 1..=STEPS {
                 rect {
                     key: "h{i}",
                     class: "hit",
-                    x: x(i + 1) - if i == 0 { width } else { width / 2.0 },
+                    x: x(i) - width / 2.0,
                     y: 0,
-                    width: if i == 0 { width * 1.5 } else { width },
+                    width,
                     height: HEIGHT,
                     onclick: move |_| onpick.call(i),
                 }

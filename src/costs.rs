@@ -60,78 +60,101 @@ impl Prices {
 #[derive(Clone, PartialEq, Debug)]
 pub struct Series {
     pub plan: Plan,
-    pub start: u32,
+    /// Running total at each of `Costs::times`. The first one is the bare price of the plan.
+    pub points: Vec<u32>,
     /// Running total at the end of each day in `Costs::days`.
     pub totals: Vec<u32>,
 }
 
 impl Series {
     pub fn end(&self) -> u32 {
-        self.totals.last().copied().unwrap_or(self.start)
+        self.points.last().copied().unwrap_or(0)
     }
 }
 
 #[derive(Clone, PartialEq, Debug)]
 pub struct Costs {
+    /// Evenly spaced from the first logged drink to the last, in minutes as counted by `minute`.
+    /// Empty without a drink, otherwise always `STEPS` + 1 long.
+    pub times: Vec<i64>,
     /// Every day from the first logged drink to the last, days without a drink included.
     pub days: Vec<String>,
     /// Without a package first, then each package that has a price.
     pub series: Vec<Series>,
 }
 
-/// Keeps one mistyped year from producing an endless chart.
+/// Resolution of the chart: a few minutes per step for one evening, a few hours for a whole cruise.
+pub const STEPS: usize = 100;
+
+/// Shortest time the chart covers, so that a single drink has a line too.
+const MIN_SPAN: i64 = 60;
+
+/// Keeps one mistyped year from producing an endless table.
 const MAX_DAYS: usize = 200;
 
+pub const DAY: i64 = 24 * 60;
+
 pub fn costs(log: &[Entry], catalog: &Catalog, prices: &Prices) -> Costs {
-    let mut log: Vec<&Entry> = log.iter().collect();
-    log.sort_by(|a, b| a.day().cmp(b.day()));
-    let mut days: Vec<String> = Vec::new();
-    if let (Some(first), Some(last)) = (log.first(), log.last()) {
-        days.push(first.day().into());
-        while days.len() < MAX_DAYS && days[days.len() - 1] != last.day() {
-            days.push(next_day(&days[days.len() - 1]));
-        }
+    let mut log: Vec<(i64, &Entry)> = log.iter().map(|e| (minute(&e.logged_at), e)).collect();
+    log.sort_by_key(|(time, _)| *time);
+    let mut times = Vec::new();
+    let mut days = Vec::new();
+    if let (Some((first, _)), Some((last, _))) = (log.first(), log.last()) {
+        let span = (last - first).max(MIN_SPAN);
+        times.extend((0..=STEPS as i64).map(|i| last - span + span * i / STEPS as i64));
+        days.extend((first.div_euclid(DAY)..=last.div_euclid(DAY)).take(MAX_DAYS));
     }
 
     let series = [Plan::NoPackage, Plan::AllIn, Plan::Fun].into_iter().filter_map(|plan| {
         let start = prices.get(plan)?;
-        let mut paid = log
+        let paid: Vec<(i64, u32)> = log
             .iter()
-            .filter_map(|e| Some((e.day(), catalog.item(&e.drink_id)?)))
+            .filter_map(|(time, e)| Some((*time, catalog.item(&e.drink_id)?)))
             .filter(|(_, item)| !plan.covers(item.coverage))
-            .peekable();
-        let mut total = start;
-        let totals = days
-            .iter()
-            .map(|day| {
-                while let Some((_, item)) = paid.next_if(|(d, _)| d == day) {
-                    total += item.price_cents;
-                }
-                total
-            })
+            .map(|(time, item)| (time, item.price_cents))
             .collect();
-        Some(Series { plan, start, totals })
+        let total =
+            |until: i64| start + paid.iter().take_while(|(t, _)| *t <= until).map(|(_, cents)| cents).sum::<u32>();
+        Some(Series {
+            plan,
+            points: std::iter::once(start).chain(times.iter().skip(1).map(|t| total(*t))).collect(),
+            totals: days.iter().map(|day| total((day + 1) * DAY - 1)).collect(),
+        })
     });
-    Costs { series: series.collect(), days }
+    Costs { series: series.collect(), days: days.iter().map(|day| timestamp(day * DAY)[..10].into()).collect(), times }
 }
 
-fn next_day(date: &str) -> String {
-    let part = |range: std::ops::Range<usize>| date[range].parse::<u32>().unwrap_or(1);
-    let (mut year, mut month, mut day) = (part(0..4), part(5..7), part(8..10) + 1);
-    let leap = year.is_multiple_of(4) && !year.is_multiple_of(100) || year.is_multiple_of(400);
-    let length = match month {
-        2 if leap => 29,
-        2 => 28,
-        4 | 6 | 9 | 11 => 30,
-        _ => 31,
-    };
-    if day > length {
-        (day, month) = (1, month + 1);
-    }
-    if month > 12 {
-        (month, year) = (1, year + 1);
-    }
-    format!("{year:04}-{month:02}-{day:02}")
+/// Minutes from 1970 to a timestamp like "2027-01-01T20:15", by the clock on the wall. The offset is ignored, so
+/// that every drink stays on the day and time the log shows, also after the ship changed the time zone.
+fn minute(timestamp: &str) -> i64 {
+    let part = |range: std::ops::Range<usize>| i64::from(timestamp[range].parse::<u32>().unwrap_or(1));
+    let (year, month, day) = (part(0..4), part(5..7), part(8..10));
+    // Years start in March here, that puts the leap day last.
+    let year = if month <= 2 { year - 1 } else { year };
+    let day_of_year = (153 * ((month + 9) % 12) + 2) / 5 + day - 1;
+    let days = year * 365 + year.div_euclid(4) - year.div_euclid(100) + year.div_euclid(400) + day_of_year - 719_468;
+    days * DAY + part(11..13) * 60 + part(14..16)
+}
+
+/// The reverse of `minute`.
+pub fn timestamp(minute: i64) -> String {
+    let days = minute.div_euclid(DAY) + 719_468;
+    let era = days.div_euclid(146_097);
+    let day_of_era = days.rem_euclid(146_097);
+    let year_of_era = (day_of_era - day_of_era / 1460 + day_of_era / 36_524 - day_of_era / 146_096) / 365;
+    let day_of_year = day_of_era - (365 * year_of_era + year_of_era / 4 - year_of_era / 100);
+    let shifted = (5 * day_of_year + 2) / 153;
+    let day = day_of_year - (153 * shifted + 2) / 5 + 1;
+    let month = if shifted < 10 { shifted + 3 } else { shifted - 9 };
+    let year = era * 400 + year_of_era + i64::from(month <= 2);
+    let time = minute.rem_euclid(DAY);
+    format!("{year:04}-{month:02}-{day:02}T{:02}:{:02}", time / 60, time % 60)
+}
+
+/// Minutes between two marks on the time axis, at most seven marks fit into `span`.
+pub fn time_step(span: i64) -> i64 {
+    let steps = [15, 30, 60, 120, 180, 360, 720];
+    steps.into_iter().find(|step| span <= step * 6).unwrap_or_else(|| (span - 1).div_euclid(DAY * 6) * DAY + DAY)
 }
 
 /// Round axis step in cents that fits `max` into at most four steps.
@@ -153,7 +176,11 @@ mod tests {
     use crate::catalog::{DRINKS_CSV, parse_drinks};
 
     fn entry(drink: &str, day: &str) -> Entry {
-        Entry { id: 0.0, drink_id: drink.into(), logged_at: format!("{day}T20:00:00+01:00") }
+        entry_at(drink, &format!("{day}T20:00"))
+    }
+
+    fn entry_at(drink: &str, time: &str) -> Entry {
+        Entry { id: 0.0, drink_id: drink.into(), logged_at: format!("{time}:00+01:00") }
     }
 
     fn calculate(log: &[Entry], prices: &Prices) -> Costs {
@@ -173,7 +200,7 @@ mod tests {
         prices.set(Plan::Fun, Some(14000));
         let result = calculate(&log, &prices);
         assert_eq!(result.days, ["2026-12-31", "2027-01-01", "2027-01-02"]);
-        let lines: Vec<_> = result.series.iter().map(|s| (s.plan, s.start, s.totals.clone())).collect();
+        let lines: Vec<_> = result.series.iter().map(|s| (s.plan, s.points[0], s.totals.clone())).collect();
         assert_eq!(
             lines,
             [
@@ -191,6 +218,38 @@ mod tests {
         let plans: Vec<_> = calculate(&[], &prices).series.iter().map(|s| s.plan).collect();
         assert_eq!(plans, [Plan::NoPackage, Plan::Fun]);
         assert!(calculate(&[], &prices).days.is_empty());
+        assert!(calculate(&[], &prices).times.is_empty());
+    }
+
+    #[test]
+    fn points_follow_the_time_of_day() {
+        let log = [
+            entry_at("mojito", "2026-12-31T23:20"),
+            entry_at("cappuccino", "2026-12-31T21:40"),
+            entry_at("cappuccino", "2026-12-31T22:30"),
+        ];
+        let result = calculate(&log, &Prices::default());
+        // 100 minutes, so one per step.
+        assert_eq!(result.times.len(), STEPS + 1);
+        assert_eq!(timestamp(result.times[50]), "2026-12-31T22:30");
+        let points = &result.series[0].points;
+        assert_eq!([0, 1, 49, 50, 99, 100].map(|i| points[i]), [0, 410, 410, 820, 820, 1740]);
+    }
+
+    #[test]
+    fn a_long_log_has_as_many_points() {
+        let log = [entry("mojito", "2026-12-31"), entry("mojito", "2027-01-14")];
+        let result = calculate(&log, &Prices::default());
+        assert_eq!(result.times.len(), STEPS + 1);
+        assert_eq!(timestamp(result.times[STEPS]), "2027-01-14T20:00");
+        assert_eq!(result.series[0].end(), 1840);
+    }
+
+    #[test]
+    fn a_single_drink_ends_an_hour() {
+        let result = calculate(&[entry("mojito", "2027-01-01")], &Prices::default());
+        assert_eq!([0, STEPS].map(|i| timestamp(result.times[i])), ["2027-01-01T19:00", "2027-01-01T20:00"]);
+        assert_eq!([0, STEPS - 1, STEPS].map(|i| result.series[0].points[i]), [0, 0, 920]);
     }
 
     #[test]
@@ -201,10 +260,20 @@ mod tests {
 
     #[test]
     fn calendar() {
-        assert_eq!(next_day("2027-02-28"), "2027-03-01");
-        assert_eq!(next_day("2028-02-28"), "2028-02-29");
-        assert_eq!(next_day("2026-12-31"), "2027-01-01");
-        assert_eq!(next_day("2027-04-30"), "2027-05-01");
+        assert_eq!(minute("1970-01-01T00:00"), 0);
+        let next_day = |date: &str| timestamp(minute(&format!("{date}T20:15")) + DAY);
+        assert_eq!(next_day("2027-02-28"), "2027-03-01T20:15");
+        assert_eq!(next_day("2028-02-28"), "2028-02-29T20:15");
+        assert_eq!(next_day("2026-12-31"), "2027-01-01T20:15");
+        assert_eq!(next_day("2027-04-30"), "2027-05-01T20:15");
+    }
+
+    #[test]
+    fn time_steps_are_round() {
+        assert_eq!(
+            [60, 300, 1440, 6 * DAY, 6 * DAY + 1, 14 * DAY].map(time_step),
+            [15, 60, 360, DAY, 2 * DAY, 3 * DAY]
+        );
     }
 
     #[test]
