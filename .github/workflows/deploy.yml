@@ -1,0 +1,40 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      DX_VERSION: 0.8.0-alpha.4 # must match the dioxus version in Cargo.toml
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown && rustup default stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Install dx
+        run: |
+          curl -fsSL -o dx.tar.gz "https://github.com/DioxusLabs/dioxus/releases/download/v$DX_VERSION/dx-x86_64-unknown-linux-gnu.tar.gz"
+          mkdir -p "$HOME/.local/bin" && tar -xzf dx.tar.gz -C "$HOME/.local/bin" && rm dx.tar.gz
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - run: cargo test --locked
+      - run: scripts/build.sh "${{ github.event.repository.name }}"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/public
+      - id: deploy
+        uses: actions/deploy-pages@v4

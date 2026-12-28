@@ -1,0 +1,275 @@
+id,category,subcategory,name,size,details,alcohol,price_eur,price_status,fun,all_in,coverage_status,note
+radeberger-pilsner-vom-fass-03-l,Bier,Vom Fass,Radeberger Pilsner vom Fass,"0,3 l",,1,4.00,menu,0,1,menu,
+radeberger-pilsner-vom-fass-05-l,Bier,Vom Fass,Radeberger Pilsner vom Fass,"0,5 l",,1,5.50,menu,0,1,menu,
+schoefferhofer-hefeweizen-05-l,Bier,Flasche,Schöfferhofer Hefeweizen,"0,5 l",,1,5.50,menu,0,1,menu,
+radeberger-pilsner-flasche-033-l,Bier,Flasche,Radeberger Pilsner Flasche,"0,33 l",,1,4.00,menu,0,1,menu,
+corona-0355-l,Bier,Flasche,Corona,"0,355 l",,1,4.80,menu,0,1,menu,
+salitos-033-l,Bier,Flasche,Salitos,"0,33 l",,1,4.60,menu,0,1,menu,
+heineken-033-l,Bier,Flasche,Heineken,"0,33 l",,1,4.60,menu,0,1,menu,
+schoefferhofer-grapefruit-033-l,Bier,Flasche,Schöfferhofer Grapefruit,"0,33 l",Bier-Mixgetränk,1,4.60,menu,0,1,menu,
+schoefferhofer-weizen-0-0-05-l,Bier,Alkoholfrei,"Schöfferhofer Weizen 0,0 %","0,5 l",,0,5.50,menu,0,1,menu,
+jever-fun-033-l,Bier,Alkoholfrei,Jever Fun,"0,33 l",,0,4.60,menu,0,1,menu,
+schoefferhofer-grapefruit-alkoholfrei-033-l,Bier,Alkoholfrei,Schöfferhofer Grapefruit alkoholfrei,"0,33 l",,0,4.60,menu,0,1,menu,
+brauhaus-aida-zwickel-02-l,Bier,Brauhaus,AIDA Zwickel,"0,2 l",,1,2.50,outdated,0,0,menu,"Preis aus AIDAcosma-Karte März 2022, heute vermutlich höher. Nur auf Schiffen mit Brauhaus."
+brauhaus-aida-zwickel-04-l,Bier,Brauhaus,AIDA Zwickel,"0,4 l",,1,4.20,outdated,0,0,menu,"Preis aus AIDAcosma-Karte März 2022, heute vermutlich höher. Nur auf Schiffen mit Brauhaus."
+brauhaus-aida-zwickel-1-l,Bier,Brauhaus,AIDA Zwickel,1 l,,1,9.90,outdated,0,0,menu,"Preis aus AIDAcosma-Karte März 2022, heute vermutlich höher. Nur auf Schiffen mit Brauhaus."
+brauhaus-aktionsbier-02-l,Bier,Brauhaus,Aktionsbier,"0,2 l",wechselnde Bierspezialität,1,2.50,outdated,0,0,menu,"Preis aus AIDAcosma-Karte März 2022, heute vermutlich höher. Nur auf Schiffen mit Brauhaus."
+brauhaus-aktionsbier-04-l,Bier,Brauhaus,Aktionsbier,"0,4 l",wechselnde Bierspezialität,1,4.20,outdated,0,0,menu,"Preis aus AIDAcosma-Karte März 2022, heute vermutlich höher. Nur auf Schiffen mit Brauhaus."
+brauhaus-aktionsbier-1-l,Bier,Brauhaus,Aktionsbier,1 l,wechselnde Bierspezialität,1,9.90,outdated,0,0,menu,"Preis aus AIDAcosma-Karte März 2022, heute vermutlich höher. Nur auf Schiffen mit Brauhaus."
+brauhaus-aida-weizen-03-l,Bier,Brauhaus,AIDA Weizen,"0,3 l",,1,3.50,outdated,0,0,menu,"Preis aus AIDAcosma-Karte März 2022, heute vermutlich höher. Nur auf Schiffen mit Brauhaus."
+brauhaus-aida-weizen-05-l,Bier,Brauhaus,AIDA Weizen,"0,5 l",,1,4.90,outdated,0,0,menu,"Preis aus AIDAcosma-Karte März 2022, heute vermutlich höher. Nur auf Schiffen mit Brauhaus."
+brauhaus-probierbrett-3-x-01-l,Bier,Brauhaus,Probierbrett,"3 x 0,1 l","Zwickel, Weizen und Aktionsbier",1,3.90,outdated,0,0,menu,"Preis aus AIDAcosma-Karte März 2022, heute vermutlich höher. Nur auf Schiffen mit Brauhaus."
+brogsitter-cuvee-weiss-02-l,Wein & Sekt,Weiß,Brogsitter Cuvée weiß,"0,2 l","Edition AIDA, Deutschland",1,8.00,menu,0,1,menu,
+brogsitter-cuvee-weiss-075-l,Wein & Sekt,Weiß,Brogsitter Cuvée weiß,"0,75 l","Edition AIDA, Deutschland",1,27.90,menu,0,0,menu,
+pinot-grigio-02-l,Wein & Sekt,Weiß,Pinot Grigio,"0,2 l",Italien,1,8.00,menu,0,1,menu,
+pinot-grigio-075-l,Wein & Sekt,Weiß,Pinot Grigio,"0,75 l",Italien,1,27.90,menu,0,0,menu,
+bio-riesling-02-l,Wein & Sekt,Weiß,Bio-Riesling,"0,2 l","Qualitätswein, Deutschland",1,8.00,menu,0,1,menu,
+bio-riesling-075-l,Wein & Sekt,Weiß,Bio-Riesling,"0,75 l","Qualitätswein, Deutschland",1,27.90,menu,0,0,menu,
+brogsitter-pinot-noir-rose-02-l,Wein & Sekt,Rosé,Brogsitter Pinot Noir Rosé,"0,2 l","Edition AIDA, Deutschland",1,8.00,menu,0,1,menu,
+brogsitter-pinot-noir-rose-075-l,Wein & Sekt,Rosé,Brogsitter Pinot Noir Rosé,"0,75 l","Edition AIDA, Deutschland",1,27.90,menu,0,0,menu,
+bardolino-chiaretto-02-l,Wein & Sekt,Rosé,Bardolino Chiaretto,"0,2 l",Italien,1,8.00,menu,0,1,menu,
+bardolino-chiaretto-075-l,Wein & Sekt,Rosé,Bardolino Chiaretto,"0,75 l",Italien,1,27.90,menu,0,0,menu,
+brogsitter-cuvee-rot-02-l,Wein & Sekt,Rot,Brogsitter Cuvée rot,"0,2 l","Edition AIDA, Deutschland",1,8.00,menu,0,1,menu,
+brogsitter-cuvee-rot-075-l,Wein & Sekt,Rot,Brogsitter Cuvée rot,"0,75 l","Edition AIDA, Deutschland",1,27.90,menu,0,0,menu,
+primitivo-02-l,Wein & Sekt,Rot,Primitivo,"0,2 l",Italien,1,10.00,menu,0,1,menu,
+primitivo-075-l,Wein & Sekt,Rot,Primitivo,"0,75 l",Italien,1,34.90,menu,0,0,menu,
+cabernet-sauvignon-02-l,Wein & Sekt,Rot,Cabernet Sauvignon,"0,2 l",Frankreich,1,10.00,menu,0,1,menu,
+cabernet-sauvignon-075-l,Wein & Sekt,Rot,Cabernet Sauvignon,"0,75 l",Frankreich,1,34.90,menu,0,0,menu,
+sekt-prosecco-auf-eis-015-l,Wein & Sekt,Sekt & Prosecco,Sekt / Prosecco auf Eis,"0,15 l",,1,6.60,menu,0,1,menu,
+prosecco-extra-dry-01-l,Wein & Sekt,Sekt & Prosecco,Prosecco Extra Dry,"0,1 l",,1,4.90,menu,0,1,menu,
+prosecco-extra-dry-075-l,Wein & Sekt,Sekt & Prosecco,Prosecco Extra Dry,"0,75 l",,1,27.90,menu,0,0,menu,
+brogsitter-prestige-brut-01-l,Wein & Sekt,Sekt & Prosecco,Brogsitter Prestige Brut,"0,1 l",,1,4.90,menu,0,1,menu,
+brogsitter-prestige-brut-075-l,Wein & Sekt,Sekt & Prosecco,Brogsitter Prestige Brut,"0,75 l",,1,27.90,menu,0,0,menu,
+brogsitter-prestige-rose-trocken-01-l,Wein & Sekt,Sekt & Prosecco,Brogsitter Prestige Rosé trocken,"0,1 l",,1,4.90,menu,0,1,menu,
+brogsitter-prestige-rose-trocken-075-l,Wein & Sekt,Sekt & Prosecco,Brogsitter Prestige Rosé trocken,"0,75 l",,1,27.90,menu,0,0,menu,
+brogsitter-biced-demi-sec-01-l,Wein & Sekt,Sekt & Prosecco,Brogsitter B•ICED Demi Sec,"0,1 l",,1,5.90,menu,0,1,menu,
+brogsitter-biced-demi-sec-075-l,Wein & Sekt,Sekt & Prosecco,Brogsitter B•ICED Demi Sec,"0,75 l",,1,34.90,menu,0,0,menu,
+brogsitter-biced-rose-demi-sec-01-l,Wein & Sekt,Sekt & Prosecco,Brogsitter B•ICED Rosé Demi Sec,"0,1 l",,1,5.90,menu,0,1,menu,
+brogsitter-biced-rose-demi-sec-075-l,Wein & Sekt,Sekt & Prosecco,Brogsitter B•ICED Rosé Demi Sec,"0,75 l",,1,34.90,menu,0,0,menu,
+gobillard-tradition-brut-01-l,Wein & Sekt,Champagner,Gobillard Tradition Brut,"0,1 l",,1,9.60,menu,0,0,menu,
+gobillard-tradition-brut-075-l,Wein & Sekt,Champagner,Gobillard Tradition Brut,"0,75 l",,1,59.90,menu,0,0,menu,
+gobillard-rose-brut-01-l,Wein & Sekt,Champagner,Gobillard Rosé Brut,"0,1 l",,1,9.60,menu,0,0,menu,
+gobillard-rose-brut-075-l,Wein & Sekt,Champagner,Gobillard Rosé Brut,"0,75 l",,1,64.90,menu,0,0,menu,
+jacquart-rose-brut-01-l,Wein & Sekt,Champagner,Jacquart Rosé Brut,"0,1 l",,1,12.60,menu,0,0,menu,
+jacquart-rose-brut-075-l,Wein & Sekt,Champagner,Jacquart Rosé Brut,"0,75 l",,1,89.90,menu,0,0,menu,
+jacquart-cuvee-alpha-075-l,Wein & Sekt,Champagner,Jacquart Cuvée Alpha,"0,75 l",,1,149.00,menu,0,0,menu,
+long-island-iced-tea,Cocktails,Klassiker,Long Island Iced Tea,,"Rum, Gin, Vodka, Cointreau, Zitrone, Cola",1,11.90,menu,0,1,menu,
+margarita,Cocktails,Klassiker,Margarita,,"Tequila, Cointreau, Limette",1,8.20,menu,0,1,menu,
+negroni,Cocktails,Klassiker,Negroni,,"Gin, Campari, Martini Rosso",1,10.20,menu,0,1,menu,
+whiskey-sour,Cocktails,Klassiker,Whiskey Sour,,"Bourbon, Zitrone, Zuckersirup",1,8.20,menu,0,1,menu,
+cosmopolitan,Cocktails,Klassiker,Cosmopolitan,,"Vodka, Cointreau, Cranberry, Limette",1,7.90,menu,0,1,menu,
+espresso-martini,Cocktails,Klassiker,Espresso Martini,,"Vodka, Kahlúa, Espresso, Vanille",1,8.20,menu,0,1,menu,
+mojito,Cocktails,Tropical & Tiki,Mojito,,"Bacardí Gold, Limette, Mojitosirup, Soda",1,9.20,menu,0,1,menu,
+caipirinha,Cocktails,Tropical & Tiki,Caipirinha,,"Cachaça, Limette, Rohrzucker",1,9.20,menu,0,1,menu,
+pina-colada,Cocktails,Tropical & Tiki,Piña Colada,,"Rum, Kokos, Ananas",1,9.90,menu,0,1,menu,
+sex-on-the-beach,Cocktails,Tropical & Tiki,Sex on the Beach,,"Vodka, Pfirsichlikör, Orange, Cranberry",1,9.20,menu,0,1,menu,
+aida-mai-tai,Cocktails,Tropical & Tiki,AIDA Mai Tai,,"Drei Sorten Rum, Apricot Brandy, Mandel, Ananas",1,10.20,menu,0,1,menu,
+swimming-pool,Cocktails,Tropical & Tiki,Swimming Pool,,"Vodka, Rum, Kokos, Blue Curaçao, Ananas, Milch",1,10.20,menu,0,1,menu,
+pat-obriens-hurricane,Cocktails,Tropical & Tiki,Pat O’Brien’s Hurricane,,"Rum, Maracuja, Grenadine, Zitrone",1,10.20,menu,0,1,menu,
+aida-honey-mule,Cocktails,AIDA Signature,AIDA Honey Mule,,"Gin, Honig, Zitrone, Ginger Beer",1,10.20,menu,0,1,menu,
+dark-stormy,Cocktails,AIDA Signature,Dark & Stormy,,"Bacardí 8, Limette, Ginger Beer",1,9.20,menu,0,1,menu,
+coconut-mai-tai,Cocktails,AIDA Signature,Coconut Mai Tai,,"Bacardí, Batida de Côco, Limette, Mojitosirup",1,10.20,menu,0,1,menu,
+white-basil,Cocktails,AIDA Signature,White Basil,,"Vodka, Basilikum, weiße Schokolade, Maracuja",1,8.20,menu,0,1,menu,
+deep-purple-magic-sour,Cocktails,AIDA Signature,Deep Purple Magic Sour,,"Deep & Purple Gin, Zitrone, Blaubeere",1,11.20,menu,0,1,menu,
+aida-icebreaker,Cocktails,AIDA Signature,AIDA Icebreaker,,"Vodka, Birne, Zitrone, Lemon Tonic",1,10.20,menu,0,1,menu,
+aperol-sprizz,Longdrinks & Sprizz,Sprizz,Aperol Sprizz,,"Aperol, Prosecco, Soda",1,9.20,menu,0,1,menu,
+hugo,Longdrinks & Sprizz,Sprizz,Hugo,,"Holunder, Prosecco, Limette, Soda",1,8.20,menu,0,1,menu,
+lillet-berry,Longdrinks & Sprizz,Sprizz,Lillet Berry,,"Lillet Blanc, Wild Berry",1,9.20,menu,0,1,menu,
+aida-sprizz,Longdrinks & Sprizz,Sprizz,AIDA Sprizz,,"Blue Curaçao, Prosecco, Tonic",1,8.20,menu,0,1,menu,
+gin-tonic,Longdrinks & Sprizz,Gin Tonic,Gin Tonic,,"Bombay Sapphire, Indian Tonic",1,10.60,menu,0,1,menu,
+deep-purple-g-t,Longdrinks & Sprizz,Gin Tonic,Deep & Purple G&T,,"AIDA Deep & Purple Gin, Indian Tonic",1,11.60,menu,0,1,menu,
+aida-guilty-pleasure,Longdrinks & Sprizz,Gin Tonic,AIDA Guilty Pleasure,,"Gin, Holunderblütenlikör, Mediterranean Tonic",1,11.20,menu,0,1,menu,
+garden-tonic,Longdrinks & Sprizz,Gin Tonic,Garden & Tonic,,"Gin, Maraschino, Mediterranean Tonic",1,10.20,menu,0,1,menu,
+italian-g-t,Longdrinks & Sprizz,Gin Tonic,Italian G&T,,"Gin, Campari, Indian Tonic",1,12.00,menu,0,1,menu,
+cuba-libre,Longdrinks & Sprizz,Longdrinks,Cuba Libre,,"Bacardí, Cola, Limette",1,7.90,menu,0,1,menu,
+rum-cola,Longdrinks & Sprizz,Longdrinks,Rum Cola,,"Bacardí, Cola",1,8.30,menu,0,1,menu,
+whiskey-cola,Longdrinks & Sprizz,Longdrinks,Whiskey Cola,,"Jack Daniel’s, Cola",1,9.30,menu,0,1,menu,
+vodka-red-bull,Longdrinks & Sprizz,Longdrinks,Vodka Red Bull,,"Absolut, Red Bull",1,9.60,menu,0,1,menu,
+vodka-cranberry,Longdrinks & Sprizz,Longdrinks,Vodka Cranberry,,"Absolut, Cranberry",1,8.30,menu,0,1,menu,
+campari-orange,Longdrinks & Sprizz,Longdrinks,Campari Orange,,"Campari, Orangensaft",1,8.30,menu,0,1,menu,
+campari-soda,Longdrinks & Sprizz,Longdrinks,Campari Soda,,"Campari, Soda",1,8.30,menu,0,1,menu,
+aida-hot-lips-4-cl,Spirituosen,Shots,AIDA Hot Lips,4 cl,Erdbeerlimes,1,4.90,menu,0,1,menu,
+b-52-4-cl,Spirituosen,Shots,B-52,4 cl,"Baileys, Kahlúa, Cointreau",1,4.90,menu,0,1,menu,
+hellfire-4-cl,Spirituosen,Shots,Hellfire,4 cl,"Vodka, Limette, Zitrone, Tabasco",1,4.90,menu,0,1,menu,
+bombay-sapphire-gin-4-cl,Spirituosen,Gin,Bombay Sapphire Gin,4 cl,England,1,6.70,menu,0,1,menu,
+aida-gin-4-cl,Spirituosen,Gin,AIDA Gin,4 cl,Deutschland,1,6.70,menu,0,0,menu,
+aida-deep-purple-gin-4-cl,Spirituosen,Gin,AIDA Deep & Purple Gin,4 cl,Deutschland,1,7.70,menu,0,0,menu,
+hendricks-gin-4-cl,Spirituosen,Gin,Hendrick’s Gin,4 cl,Schottland,1,6.70,menu,0,0,menu,
+the-botanist-islay-gin-4-cl,Spirituosen,Gin,The Botanist Islay Gin,4 cl,Schottland,1,6.70,menu,0,0,menu,
+monkey-47-4-cl,Spirituosen,Gin,Monkey 47,4 cl,Schwarzwald Dry Gin,1,7.70,menu,0,0,menu,
+undone-no-2-gin-alkoholfrei-4-cl,Spirituosen,Gin,Undone No. 2 Gin alkoholfrei,4 cl,London Dry Juniper,0,5.50,menu,0,1,menu,
+absolut-vodka-4-cl,Spirituosen,Vodka,Absolut Vodka,4 cl,Schweden,1,5.70,menu,0,1,menu,
+aida-vodka-4-cl,Spirituosen,Vodka,AIDA Vodka,4 cl,Deutschland,1,5.70,menu,0,0,menu,
+grey-goose-4-cl,Spirituosen,Vodka,Grey Goose,4 cl,Frankreich,1,6.70,menu,0,0,menu,
+grey-goose-altius-4-cl,Spirituosen,Vodka,Grey Goose Altius,4 cl,Frankreich,1,9.50,menu,0,0,menu,
+bacardi-superior-4-cl,Spirituosen,Rum,Bacardí Superior,4 cl,Puerto Rico,1,5.70,menu,0,1,menu,
+bacardi-gold-4-cl,Spirituosen,Rum,Bacardí Gold,4 cl,Puerto Rico,1,4.90,menu,0,0,menu,
+bacardi-ron-8-anos-4-cl,Spirituosen,Rum,Bacardí Ron 8 Años,4 cl,Puerto Rico,1,5.70,menu,0,0,menu,
+mount-gay-eclipse-4-cl,Spirituosen,Rum,Mount Gay Eclipse,4 cl,Barbados,1,5.70,menu,0,0,menu,
+don-papa-baroko-4-cl,Spirituosen,Rum,Don Papa Baroko,4 cl,Philippinen,1,7.70,menu,0,0,menu,
+ron-santa-teresa-1796-4-cl,Spirituosen,Rum,Ron Santa Teresa 1796,4 cl,Venezuela,1,7.70,menu,0,0,menu,
+undone-no-1-rum-alkoholfrei-4-cl,Spirituosen,Rum,Undone No. 1 Rum alkoholfrei,4 cl,Jamaican Dark Cane,0,5.50,menu,0,1,menu,
+jack-daniels-4-cl,Spirituosen,Whisk(e)y,Jack Daniel’s,4 cl,Tennessee,1,6.70,menu,0,1,menu,
+buffalo-trace-4-cl,Spirituosen,Whisk(e)y,Buffalo Trace,4 cl,Kentucky,1,5.70,menu,0,1,menu,
+makers-mark-4-cl,Spirituosen,Whisk(e)y,Maker’s Mark,4 cl,Kentucky,1,5.70,menu,0,0,menu,
+jameson-4-cl,Spirituosen,Whisk(e)y,Jameson,4 cl,Irland,1,5.70,menu,0,0,menu,
+chivas-regal-12-4-cl,Spirituosen,Whisk(e)y,Chivas Regal 12,4 cl,Schottland,1,5.70,menu,0,0,menu,
+aberfeldy-12-4-cl,Spirituosen,Whisk(e)y,Aberfeldy 12,4 cl,Schottland,1,5.70,menu,0,0,menu,
+glenlivet-master-distillers-reserve-4-cl,Spirituosen,Whisk(e)y,Glenlivet Master Distiller’s Reserve,4 cl,Schottland,1,7.70,menu,0,0,menu,
+undone-no-3-whiskey-alkoholfrei-4-cl,Spirituosen,Whisk(e)y,Undone No. 3 Whiskey alkoholfrei,4 cl,American Blend,0,5.50,menu,0,1,menu,
+olmeca-silver-4-cl,Spirituosen,Tequila,Olmeca Silver,4 cl,Mexiko,1,6.70,menu,0,0,menu,
+patron-silver-4-cl,Spirituosen,Tequila,Patrón Silver,4 cl,Mexiko,1,6.70,menu,0,0,menu,
+patron-reposado-4-cl,Spirituosen,Tequila,Patrón Reposado,4 cl,Mexiko,1,7.70,menu,0,0,menu,
+aperol-4-cl,Spirituosen,Aperitif,Aperol,4 cl,,1,4.90,menu,0,1,menu,
+campari-4-cl,Spirituosen,Aperitif,Campari,4 cl,,1,5.70,menu,0,1,menu,
+lillet-blanc-5-cl,Spirituosen,Aperitif,Lillet Blanc,5 cl,,1,4.90,menu,0,1,menu,
+martini-bianco-5-cl,Spirituosen,Aperitif,Martini Bianco,5 cl,,1,4.90,menu,0,0,menu,
+martini-rosso-5-cl,Spirituosen,Aperitif,Martini Rosso,5 cl,,1,4.90,menu,0,0,menu,
+noilly-prat-original-dry-5-cl,Spirituosen,Aperitif,Noilly Prat Original Dry,5 cl,,1,5.70,menu,0,0,menu,
+baileys-4-cl,Spirituosen,Likör,Baileys,4 cl,,1,4.90,menu,0,0,menu,
+ramazzotti-limoncello-4-cl,Spirituosen,Likör,Ramazzotti Limoncello,4 cl,,1,4.90,menu,0,0,menu,
+malibu-4-cl,Spirituosen,Likör,Malibu,4 cl,,1,4.90,menu,0,0,menu,
+herzog-pistazienlikoer-4-cl,Spirituosen,Likör,Herzog Pistazienlikör,4 cl,,1,4.90,menu,0,0,menu,
+mozart-white-chocolate-4-cl,Spirituosen,Likör,Mozart White Chocolate,4 cl,,1,4.90,menu,0,0,menu,
+mozart-black-4-cl,Spirituosen,Likör,Mozart Black,4 cl,,1,4.90,menu,0,0,menu,
+dom-benedictine-4-cl,Spirituosen,Likör,Dom Bénédictine,4 cl,,1,4.90,menu,0,0,menu,
+st-germain-holunderbluetenlikoer-4-cl,Spirituosen,Likör,St. Germain Holunderblütenlikör,4 cl,,1,4.90,menu,0,0,menu,
+jaegermeister-4-cl,Spirituosen,Kräuter & Bitter,Jägermeister,4 cl,,1,4.90,menu,0,0,menu,
+ramazzotti-4-cl,Spirituosen,Kräuter & Bitter,Ramazzotti,4 cl,,1,4.90,menu,0,0,menu,
+averna-4-cl,Spirituosen,Kräuter & Bitter,Averna,4 cl,,1,4.90,menu,0,0,menu,
+fernet-branca-4-cl,Spirituosen,Kräuter & Bitter,Fernet-Branca,4 cl,,1,4.90,menu,0,0,menu,
+sambuca-molinari-4-cl,Spirituosen,"Anis, Kümmel & Aquavit",Sambuca Molinari,4 cl,,1,4.90,menu,0,0,menu,
+ouzo-12-4-cl,Spirituosen,"Anis, Kümmel & Aquavit",Ouzo 12,4 cl,,1,4.90,menu,0,0,menu,
+helbing-kuemmel-4-cl,Spirituosen,"Anis, Kümmel & Aquavit",Helbing Kümmel,4 cl,,1,4.90,menu,0,0,menu,
+linie-aquavit-4-cl,Spirituosen,"Anis, Kümmel & Aquavit",Linie Aquavit,4 cl,Norwegen,1,4.90,menu,0,0,menu,
+jubilaeums-akvavit-4-cl,Spirituosen,"Anis, Kümmel & Aquavit",Jubilaeums Akvavit,4 cl,Dänemark,1,4.90,menu,0,0,menu,
+malteser-aquavit-4-cl,Spirituosen,"Anis, Kümmel & Aquavit",Malteser Aquavit,4 cl,Deutschland,1,4.90,menu,0,0,menu,
+williams-birne-2-cl,Spirituosen,Obstbrand & Grappa,Williams Birne,2 cl,Obstbrand,1,4.90,menu,0,0,menu,
+alter-apfel-2-cl,Spirituosen,Obstbrand & Grappa,Alter Apfel,2 cl,Obstbrand,1,4.90,menu,0,0,menu,
+alte-kirsche-2-cl,Spirituosen,Obstbrand & Grappa,Alte Kirsche,2 cl,Obstbrand,1,4.90,menu,0,0,menu,
+alte-zwetschge-2-cl,Spirituosen,Obstbrand & Grappa,Alte Zwetschge,2 cl,Obstbrand,1,4.90,menu,0,0,menu,
+waldhimbeergeist-2-cl,Spirituosen,Obstbrand & Grappa,Waldhimbeergeist,2 cl,Obstgeist,1,4.90,menu,0,0,menu,
+nonino-il-prosecco-4-cl,Spirituosen,Obstbrand & Grappa,Nonino Il Prosecco,4 cl,Grappa,1,6.70,menu,0,0,menu,
+nonino-lo-chardonnay-4-cl,Spirituosen,Obstbrand & Grappa,Nonino Lo Chardonnay,4 cl,Grappa,1,6.70,menu,0,0,menu,
+martell-vs-4-cl,Spirituosen,Brandy & Cognac,Martell VS,4 cl,Cognac,1,6.70,menu,0,0,menu,
+martell-vsop-4-cl,Spirituosen,Brandy & Cognac,Martell VSOP,4 cl,Cognac,1,7.70,menu,0,0,menu,
+cardenal-mendoza-4-cl,Spirituosen,Brandy & Cognac,Cardenal Mendoza,4 cl,"Brandy, Spanien",1,6.70,menu,0,0,menu,
+osborne-veterano-4-cl,Spirituosen,Brandy & Cognac,Osborne Veterano,4 cl,"Brandy, Spanien",1,4.90,menu,0,0,menu,
+tio-pepe-fino-5-cl,Spirituosen,Sherry & Port,Tio Pepe Fino,5 cl,Sherry,1,4.90,menu,0,0,menu,
+sandeman-medium-dry-5-cl,Spirituosen,Sherry & Port,Sandeman Medium Dry,5 cl,Sherry,1,4.90,menu,0,0,menu,
+sandeman-medium-sweet-5-cl,Spirituosen,Sherry & Port,Sandeman Medium Sweet,5 cl,Sherry,1,4.90,menu,0,0,menu,
+grahams-late-bottled-vintage-5-cl,Spirituosen,Sherry & Port,Graham’s Late Bottled Vintage,5 cl,Port,1,5.90,menu,0,0,menu,
+aquarium,Mocktails & Shakes,Juicy Cocktails,Aquarium,,"Ananas, Kokos, Blue-Curaçao-Sirup",0,7.50,menu,1,1,menu,
+cherry-bomb,Mocktails & Shakes,Juicy Cocktails,Cherry Bomb,,"Cranberry, Kirsche, Vanille, Limette",0,7.50,menu,1,1,menu,
+palm-beach,Mocktails & Shakes,Juicy Cocktails,Palm Beach,,"Orange, Grapefruit, Maracuja",0,6.50,menu,1,1,menu,
+erdbeer-colada,Mocktails & Shakes,Juicy Cocktails,Erdbeer Colada,,"Ananas, Kokos, Erdbeere",0,7.50,menu,1,1,menu,
+ipanema,Mocktails & Shakes,Juicy Cocktails,Ipanema,,"Limette, Rohrzucker, Ginger Ale",0,7.50,menu,1,1,menu,
+banana-split,Mocktails & Shakes,Juicy Cocktails,Banana Split,,"Banane, weiße Schokolade, Limette, Milch",0,6.50,menu,1,1,menu,
+coco-choco-loco,Mocktails & Shakes,Juicy Cocktails,Coco Choco Loco,,"Mango, Kokos, weiße Schokolade",0,5.50,menu,1,1,menu,
+apple-crumble,Mocktails & Shakes,Juicy Cocktails,Apple Crumble,,"Apfel naturtrüb, Zitrone, Karamell",0,5.50,menu,1,1,menu,
+sunrise,Mocktails & Shakes,Juicy Cocktails,Sunrise,,"Orange, Ananas, Grapefruit, Grenadine",0,6.50,menu,1,1,menu,
+aperitivo-sprizz-alkoholfrei,Mocktails & Shakes,Sprizz alkoholfrei,Aperitivo Sprizz alkoholfrei,,"Bittersweet Aperitif, Sekt alkoholfrei, Soda",0,8.90,menu,1,1,menu,
+hugo-alkoholfrei,Mocktails & Shakes,Sprizz alkoholfrei,Hugo alkoholfrei,,"Holunder, Sekt alkoholfrei, Soda",0,7.90,menu,1,1,menu,
+little-berry-alkoholfrei,Mocktails & Shakes,Sprizz alkoholfrei,Little Berry alkoholfrei,,"Little French Aperitif, Wild Berry",0,8.90,menu,1,1,menu,
+aida-sprizz-alkoholfrei,Mocktails & Shakes,Sprizz alkoholfrei,AIDA Sprizz alkoholfrei,,"Blue Curaçao entalkoholisiert, Sekt alkoholfrei, Tonic",0,7.90,menu,1,1,menu,
+mojito-alkoholfrei,Mocktails & Shakes,Cocktails alkoholfrei,Mojito alkoholfrei,,"Rum entalkoholisiert, Limette, Soda",0,8.90,menu,0,1,menu,Trotz alkoholfrei nur im Paket ALL IN
+caipirinha-alkoholfrei,Mocktails & Shakes,Cocktails alkoholfrei,Caipirinha alkoholfrei,,"Cachaça entalkoholisiert, Limette, Rohrzucker",0,8.90,menu,0,1,menu,Trotz alkoholfrei nur im Paket ALL IN
+coconut-mai-tai-alkoholfrei,Mocktails & Shakes,Cocktails alkoholfrei,Coconut Mai Tai alkoholfrei,,"Rum entalkoholisiert, Kokos, Limette",0,8.90,menu,0,1,menu,Trotz alkoholfrei nur im Paket ALL IN
+aida-honey-mule-alkoholfrei,Mocktails & Shakes,Cocktails alkoholfrei,AIDA Honey Mule alkoholfrei,,"Gin entalkoholisiert, Honig, Ginger Beer",0,8.90,menu,0,1,menu,Trotz alkoholfrei nur im Paket ALL IN
+margarita-alkoholfrei,Mocktails & Shakes,Cocktails alkoholfrei,Margarita alkoholfrei,,"Tequila entalkoholisiert, Grapefruit, Limette",0,7.90,menu,0,1,menu,Trotz alkoholfrei nur im Paket ALL IN
+whiskey-sour-alkoholfrei,Mocktails & Shakes,Cocktails alkoholfrei,Whiskey Sour alkoholfrei,,"Whiskey entalkoholisiert, Zitrone",0,7.90,menu,0,1,menu,Trotz alkoholfrei nur im Paket ALL IN
+cuba-libre-alkoholfrei,Mocktails & Shakes,Cocktails alkoholfrei,Cuba Libre alkoholfrei,,"Rum entalkoholisiert, Cola, Limette",0,7.90,menu,0,1,menu,Trotz alkoholfrei nur im Paket ALL IN
+erdbeer-milchshake,Mocktails & Shakes,Milchshakes,Erdbeer-Milchshake,,,0,5.50,menu,1,1,menu,
+vanille-milchshake,Mocktails & Shakes,Milchshakes,Vanille-Milchshake,,,0,5.50,menu,1,1,menu,
+bananen-milchshake,Mocktails & Shakes,Milchshakes,Bananen-Milchshake,,,0,5.50,menu,1,1,menu,
+schokoladen-milchshake,Mocktails & Shakes,Milchshakes,Schokoladen-Milchshake,,,0,5.50,menu,1,1,menu,
+alwine,Mocktails & Shakes,Clubbie Cocktails,Alwine,,"Ananas, Orange, Sahne, Kokos, Schokolade",0,5.50,menu,1,1,menu,
+itzi,Mocktails & Shakes,Clubbie Cocktails,Itzi,,"Maracuja, Orange, Ananas, Blue-Curaçao-Sirup",0,5.50,menu,1,1,menu,
+dodo,Mocktails & Shakes,Clubbie Cocktails,Dodo,,"Ananas, Maracuja, Kirsche, Mango",0,5.50,menu,1,1,menu,
+achwasachwas,Mocktails & Shakes,Clubbie Cocktails,Achwasachwas,,"Ananas, Orange, Karamell, Erdbeere",0,5.50,menu,1,1,menu,
+coca-cola-02-l,Softdrinks & Wasser,Cola & Limo,Coca-Cola,"0,2 l",,0,2.60,menu,1,1,menu,
+coca-cola-zero-02-l,Softdrinks & Wasser,Cola & Limo,Coca-Cola Zero,"0,2 l",,0,2.60,menu,1,1,menu,
+fanta-02-l,Softdrinks & Wasser,Cola & Limo,Fanta,"0,2 l",,0,2.60,menu,1,1,menu,
+sprite-02-l,Softdrinks & Wasser,Cola & Limo,Sprite,"0,2 l",,0,2.60,menu,1,1,menu,
+sodawasser-02-l,Softdrinks & Wasser,Wasser,Sodawasser,"0,2 l",mit oder ohne Kohlensäure,0,2.00,menu,1,1,menu,
+mineralwasser-flasche-025-l,Softdrinks & Wasser,Wasser,Mineralwasser Flasche,"0,25 l",mit oder ohne Kohlensäure,0,2.60,menu,0,0,inferred,Kein Paket-Symbol in der Karte. Paketübersicht nennt nur allgemein Wasser.
+mineralwasser-flasche-075-l,Softdrinks & Wasser,Wasser,Mineralwasser Flasche,"0,75 l",mit oder ohne Kohlensäure,0,6.90,menu,0,0,inferred,Kein Paket-Symbol in der Karte. Paketübersicht nennt nur allgemein Wasser.
+orangensaft-02-l,Softdrinks & Wasser,Säfte & Schorlen,Orangensaft,"0,2 l",,0,2.60,menu,1,1,menu,Gleicher Preis als Schorle
+apfelsaft-02-l,Softdrinks & Wasser,Säfte & Schorlen,Apfelsaft,"0,2 l",,0,2.60,menu,1,1,menu,Gleicher Preis als Schorle
+ananassaft-02-l,Softdrinks & Wasser,Säfte & Schorlen,Ananassaft,"0,2 l",,0,2.60,menu,1,1,menu,Gleicher Preis als Schorle
+maracujanektar-02-l,Softdrinks & Wasser,Säfte & Schorlen,Maracujanektar,"0,2 l",,0,2.60,menu,1,1,menu,Gleicher Preis als Schorle
+mangonektar-02-l,Softdrinks & Wasser,Säfte & Schorlen,Mangonektar,"0,2 l",,0,2.60,menu,1,1,menu,Gleicher Preis als Schorle
+kirschnektar-02-l,Softdrinks & Wasser,Säfte & Schorlen,Kirschnektar,"0,2 l",,0,2.60,menu,1,1,menu,Gleicher Preis als Schorle
+bananennektar-02-l,Softdrinks & Wasser,Säfte & Schorlen,Bananennektar,"0,2 l",,0,2.60,menu,1,1,menu,Gleicher Preis als Schorle
+cranberrysaft-02-l,Softdrinks & Wasser,Säfte & Schorlen,Cranberrysaft,"0,2 l",,0,2.60,menu,1,1,menu,Gleicher Preis als Schorle
+aida-lemonade,Softdrinks & Wasser,Hausgemacht,AIDA Lemonade,,"Heidelbeere, Limette, Soda",0,5.50,menu,1,1,menu,
+aida-iced-tea,Softdrinks & Wasser,Hausgemacht,AIDA Iced Tea,,"Earl Grey, Mango, Zitrone",0,5.50,menu,1,1,menu,
+red-bull-025-l,Softdrinks & Wasser,Energy,Red Bull,"0,25 l",,0,3.90,menu,0,1,menu,
+red-bull-zuckerfrei-025-l,Softdrinks & Wasser,Energy,Red Bull Zuckerfrei,"0,25 l",,0,3.90,menu,0,1,menu,
+biozisch-ingwer-033-l,Softdrinks & Wasser,Bio-Limo & Kombucha,BioZisch Ingwer,"0,33 l",,0,3.90,menu,0,1,menu,
+biozisch-blutorange-033-l,Softdrinks & Wasser,Bio-Limo & Kombucha,BioZisch Blutorange,"0,33 l",,0,3.90,menu,0,1,menu,
+biozisch-holunderbluete-033-l,Softdrinks & Wasser,Bio-Limo & Kombucha,BioZisch Holunderblüte,"0,33 l",,0,3.90,menu,0,1,menu,
+biozisch-maracuja-orange-light-033-l,Softdrinks & Wasser,Bio-Limo & Kombucha,BioZisch Maracuja Orange Light,"0,33 l",,0,3.90,menu,0,1,menu,
+biozisch-himbeer-cassis-light-033-l,Softdrinks & Wasser,Bio-Limo & Kombucha,BioZisch Himbeer Cassis Light,"0,33 l",,0,3.90,menu,0,1,menu,
+kombucha-original-033-l,Softdrinks & Wasser,Bio-Limo & Kombucha,Kombucha Original,"0,33 l",,0,3.90,menu,0,0,inferred,Kein Paket-Symbol in der Karte
+kombucha-sauerkirsche-minze-033-l,Softdrinks & Wasser,Bio-Limo & Kombucha,Kombucha Sauerkirsche Minze,"0,33 l",,0,3.90,menu,0,0,inferred,Kein Paket-Symbol in der Karte
+charitea-mint-033-l,Softdrinks & Wasser,Bio-Limo & Kombucha,Charitea Mint,"0,33 l",,0,3.90,menu,0,0,inferred,Kein Paket-Symbol in der Karte
+fever-tree-indian-tonic-water-02-l,Softdrinks & Wasser,Tonic & Ginger,Indian Tonic Water,"0,2 l",,0,3.90,menu,0,1,menu,
+fever-tree-mediterranean-tonic-water-02-l,Softdrinks & Wasser,Tonic & Ginger,Mediterranean Tonic Water,"0,2 l",,0,3.90,menu,0,1,menu,
+fever-tree-lemon-tonic-water-02-l,Softdrinks & Wasser,Tonic & Ginger,Lemon Tonic Water,"0,2 l",,0,3.90,menu,0,1,menu,
+fever-tree-ginger-ale-02-l,Softdrinks & Wasser,Tonic & Ginger,Ginger Ale,"0,2 l",,0,3.90,menu,0,1,menu,
+fever-tree-ginger-beer-02-l,Softdrinks & Wasser,Tonic & Ginger,Ginger Beer,"0,2 l",,0,3.90,menu,0,1,menu,
+fever-tree-wild-berry-02-l,Softdrinks & Wasser,Tonic & Ginger,Wild Berry,"0,2 l",,0,3.90,menu,0,1,menu,
+fever-tree-mexican-lime-soda-02-l,Softdrinks & Wasser,Tonic & Ginger,Mexican Lime Soda,"0,2 l",,0,3.90,menu,0,1,menu,
+fever-tree-pink-grapefruit-soda-02-l,Softdrinks & Wasser,Tonic & Ginger,Pink Grapefruit Soda,"0,2 l",,0,3.90,menu,0,1,menu,
+fever-tree-raspberry-orange-blossom-soda-02-l,Softdrinks & Wasser,Tonic & Ginger,Raspberry & Orange Blossom Soda,"0,2 l",,0,3.90,menu,0,1,menu,
+cappuccino,Kaffee & Tee,Kaffee,Cappuccino,,,0,4.10,menu,1,1,menu,
+milchkaffee,Kaffee & Tee,Kaffee,Milchkaffee,,,0,4.10,menu,1,1,menu,
+latte-macchiato,Kaffee & Tee,Kaffee,Latte Macchiato,,,0,4.10,menu,1,1,inferred,"Kein Symbol am Getränk, Paketseite nennt Kaffeespezialitäten"
+kaffee,Kaffee & Tee,Kaffee,Kaffee,,,0,2.90,menu,1,1,menu,
+kaffee-entkoffeiniert,Kaffee & Tee,Kaffee,Kaffee entkoffeiniert,,,0,2.90,menu,1,1,menu,
+espresso,Kaffee & Tee,Kaffee,Espresso,,,0,2.20,menu,1,1,menu,
+doppelter-espresso,Kaffee & Tee,Kaffee,Doppelter Espresso,,,0,3.60,menu,1,1,menu,
+espresso-macchiato,Kaffee & Tee,Kaffee,Espresso Macchiato,,,0,2.90,menu,1,1,menu,
+sirup-dazu,Kaffee & Tee,Kaffee,Sirup dazu,,"Karamell, Macadamia oder Vanille",0,0.50,menu,0,0,inferred,Kein Paket-Symbol in der Karte
+heisse-schokolade,Kaffee & Tee,Schokolade,Heiße Schokolade,,,0,2.90,menu,1,1,menu,
+kakao,Kaffee & Tee,Schokolade,Kakao,,nur für Kinder,0,1.50,menu,1,1,inferred,"Symbole nur für Kids & Teens, Paketübersicht nennt Kakao aber in allen Paketen"
+earl-grey,Kaffee & Tee,Tee,Earl Grey,,,0,3.40,menu,1,1,menu,
+pfefferminztee,Kaffee & Tee,Tee,Pfefferminztee,,,0,3.40,menu,1,1,menu,
+bio-fruechtetee,Kaffee & Tee,Tee,Bio Früchtetee,,,0,3.40,menu,1,1,menu,
+bio-darjeeling-gruen,Kaffee & Tee,Tee,Bio Darjeeling Grün,,,0,3.40,menu,1,1,menu,
+assam,Kaffee & Tee,Tee,Assam,,,0,3.40,menu,1,1,menu,
+tea-spa-magica,Kaffee & Tee,Tee,Tea Spa Magica,,"Rooibos, Apfel, Quitte",0,3.40,menu,1,1,inferred,"Kein Symbol am Getränk, Paketseite nennt alle Tee-Sorten"
+starbucks-cappuccino-tall,Starbucks,Heiß,Cappuccino,Tall,,0,4.70,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-cappuccino-grande,Starbucks,Heiß,Cappuccino,Grande,,0,5.50,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-caffe-latte-tall,Starbucks,Heiß,Caffè Latte,Tall,,0,4.70,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-caffe-latte-grande,Starbucks,Heiß,Caffè Latte,Grande,,0,5.50,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-latte-macchiato-tall,Starbucks,Heiß,Latte Macchiato,Tall,,0,4.70,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-latte-macchiato-grande,Starbucks,Heiß,Latte Macchiato,Grande,,0,5.50,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-caramel-macchiato-tall,Starbucks,Heiß,Caramel Macchiato,Tall,,0,5.50,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-caramel-macchiato-grande,Starbucks,Heiß,Caramel Macchiato,Grande,,0,5.90,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-caffe-mocha-tall,Starbucks,Heiß,Caffè Mocha,Tall,,0,4.70,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-caffe-mocha-grande,Starbucks,Heiß,Caffè Mocha,Grande,,0,5.50,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-caffe-americano-tall,Starbucks,Heiß,Caffè Americano,Tall,,0,3.90,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-caffe-americano-grande,Starbucks,Heiß,Caffè Americano,Grande,,0,4.70,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-classic-hot-chocolate-tall,Starbucks,Heiß,Classic Hot Chocolate,Tall,,0,3.90,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-classic-hot-chocolate-grande,Starbucks,Heiß,Classic Hot Chocolate,Grande,,0,4.70,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-chai-tea-latte-tall,Starbucks,Heiß,Chai Tea Latte,Tall,,0,5.50,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-chai-tea-latte-grande,Starbucks,Heiß,Chai Tea Latte,Grande,,0,5.90,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-teavana-tea-tall,Starbucks,Heiß,Teavana Tea,Tall,,0,3.40,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-teavana-tea-grande,Starbucks,Heiß,Teavana Tea,Grande,,0,3.90,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-espresso-solo,Starbucks,Heiß,Espresso,Solo,,0,3.40,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-espresso-doppio,Starbucks,Heiß,Espresso,Doppio,,0,4.70,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-flat-white,Starbucks,Heiß,Flat White,,,0,4.90,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-iced-caffe-latte-tall,Starbucks,Iced,Iced Caffè Latte,Tall,,0,5.50,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-iced-caffe-latte-grande,Starbucks,Iced,Iced Caffè Latte,Grande,,0,5.90,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-iced-caramel-macchiato-tall,Starbucks,Iced,Iced Caramel Macchiato,Tall,,0,5.90,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-iced-caramel-macchiato-grande,Starbucks,Iced,Iced Caramel Macchiato,Grande,,0,6.10,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-iced-caffe-mocha-tall,Starbucks,Iced,Iced Caffè Mocha,Tall,,0,5.50,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-iced-caffe-mocha-grande,Starbucks,Iced,Iced Caffè Mocha,Grande,,0,5.90,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-iced-caffe-americano-tall,Starbucks,Iced,Iced Caffè Americano,Tall,,0,3.90,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-iced-caffe-americano-grande,Starbucks,Iced,Iced Caffè Americano,Grande,,0,4.90,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-iced-chai-tea-latte-tall,Starbucks,Iced,Iced Chai Tea Latte,Tall,,0,5.50,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-iced-chai-tea-latte-grande,Starbucks,Iced,Iced Chai Tea Latte,Grande,,0,5.90,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-extra-espresso-shot,Starbucks,Extras,Extra Espresso Shot,,,0,1.50,photo,0,0,menu,Starbucks ist in keinem Paket enthalten
+starbucks-sirup,Starbucks,Extras,Sirup,,,0,1.00,photo,0,0,menu,Starbucks ist in keinem Paket enthalten

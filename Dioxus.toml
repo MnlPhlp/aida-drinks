@@ -1,0 +1,6 @@
+[application]
+name = "aida-drinks"
+public_dir = "public"
+
+[web.app]
+title = "Bordgetränke"

@@ -1,0 +1,41 @@
+[package]
+name = "aida-drinks"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+csv = "1.3"
+dioxus = { version = "=0.8.0-alpha.4", features = ["web"] }
+gloo-timers = { version = "0.3", features = ["futures"] }
+indexed_db_futures = { version = "0.6.4", features = ["serde"] }
+js-sys = "0.3"
+serde = { version = "1", features = ["derive"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = [
+    "Blob",
+    "BlobPropertyBag",
+    "Document",
+    "Element",
+    "Event",
+    "EventTarget",
+    "File",
+    "FilePropertyBag",
+    "History",
+    "HtmlAnchorElement",
+    "HtmlElement",
+    "Location",
+    "Navigator",
+    "Node",
+    "ServiceWorkerContainer",
+    "ShareData",
+    "StorageManager",
+    "Url",
+    "Window",
+] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1

@@ -1,0 +1,4 @@
+id,name,price_per_day_eur,price_status,note
+none,Ohne Paket,0.00,exact,Alles wird einzeln bezahlt
+fun,FUN,19.86,example,"Beispiel: 139 € für 7 Tage AIDAmar. Echten Preis aus myAIDA eintragen."
+all_in,ALL IN,43.57,example,"Beispiel: 305 € für 7 Tage AIDAmar. Echten Preis aus myAIDA eintragen."
