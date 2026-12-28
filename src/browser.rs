@@ -67,6 +67,10 @@ pub fn back(steps: i32) {
     }
 }
 
+pub fn reload() {
+    let _ = window().location().reload();
+}
+
 pub fn on_route_change(mut callback: impl FnMut(Route) + 'static) {
     let listener = Closure::<dyn FnMut()>::new(move || callback(route()));
     let _ = window().add_event_listener_with_callback("hashchange", listener.as_ref().unchecked_ref());

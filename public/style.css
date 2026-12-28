@@ -13,6 +13,9 @@
   --sea: #0d4a55;
   --star: light-dark(#c98500, #ffc93c);
   --bad: light-dark(#b3261e, #ff9d94);
+  --without: light-dark(#d9541e, #e8703a);
+  --all-in: light-dark(#1f6fd0, #4f8fe6);
+  --fun: light-dark(#1f9a6a, #2fae7c);
 }
 * { box-sizing: border-box; min-width: 0; }
 html, body { height: 100%; }
@@ -33,6 +36,8 @@ h2 small { font: 500 14px Barlow, sans-serif; color: var(--mute); }
 .today { height: 44px; padding: 0 14px; border-radius: 22px; background: #fff; color: var(--sea); font-weight: 600; white-space: nowrap; }
 .find input { flex: 1; height: 48px; border: 0; border-radius: 12px; padding: 0 16px; background: #fff; color: #122024; font-size: 18px; }
 .body { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
+.late { opacity: 0; animation: late 0s 3s forwards; }
+@keyframes late { to { opacity: 1; } }
 .empty { margin: 0; padding: 14px 16px; color: var(--mute); }
 .hint { margin: 0; padding: 6px 16px; color: var(--mute); font-size: 14px; }
 .hint.edit { flex: none; padding-block: 10px; background: var(--star); color: light-dark(#fff, #231400); font-weight: 600; }
@@ -49,7 +54,7 @@ h2 small { font: 500 14px Barlow, sans-serif; color: var(--mute); }
 .tile { position: relative; height: 94px; border-radius: 14px; padding: 10px; overflow: hidden; display: flex; align-items: flex-end; color: #fff; }
 .tile b { position: relative; font-size: 19px; }
 .tile svg { position: absolute; width: 50px; right: 4px; top: 4px; }
-.tile.wide { grid-column: span 2; background: var(--sea); }
+.tile.tool { background: var(--sea); }
 .tile.plain { background: var(--soft); color: var(--ink); }
 .subs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 16px; }
 .subs button { min-height: 72px; border-radius: 12px; padding: 10px 12px; color: #fff; font-size: 14px; }
@@ -103,3 +108,29 @@ h2 small { font: 500 14px Barlow, sans-serif; color: var(--mute); }
 .toast { position: absolute; left: 12px; right: 12px; bottom: calc(82px + env(safe-area-inset-bottom, 0px)); min-height: 56px; padding: 6px 6px 6px 16px; display: flex; align-items: center; gap: 10px; border: 1px solid #ffffff30; border-radius: 14px; background: #122024; color: #fff; box-shadow: 0 6px 20px #0006; }
 .toast span { flex: 1; }
 .toast button { height: 44px; padding: 0 16px; border-radius: 10px; background: #fff; color: #122024; font-weight: 600; }
+
+/* costs */
+.verdict { margin: 0; padding: 12px 16px 4px; font: 700 26px/1.1 "Barlow Condensed", "Arial Narrow", sans-serif; }
+.readout { padding: 10px 16px 0; }
+.readout p { display: flex; align-items: center; gap: 8px; margin: 0; padding: 2px 0; }
+.readout p:first-child { color: var(--mute); }
+.readout b { margin-inline-start: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+.without { --plan: var(--without); }
+.all-in { --plan: var(--all-in); }
+.fun { --plan: var(--fun); }
+.readout [class]::before { content: ""; width: 18px; height: 4px; border-radius: 2px; background: var(--plan); }
+.prices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.form .prices label { padding: 6px 0 0; }
+.prices .error { display: block; padding: 4px 0 0; font-size: 14px; }
+.chart { display: block; width: 100%; padding: 4px 8px 0; touch-action: pan-y; }
+.chart text { fill: var(--mute); font-size: 13px; font-variant-numeric: tabular-nums; }
+.chart .name { fill: var(--ink); font-weight: 600; }
+.chart .grid { stroke: var(--line); }
+.chart .cursor { stroke: var(--mute); }
+.chart path { fill: none; stroke: var(--plan); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.chart circle { fill: var(--plan); stroke: var(--bg); stroke-width: 2; }
+.chart .hit { fill: transparent; cursor: pointer; }
+table { width: calc(100% - 32px); margin: 0 16px 20px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 10px 0; border-top: 1px solid var(--line); text-align: end; }
+th { border: 0; color: var(--mute); font-weight: 500; font-size: 14px; }
+th:first-child, td:first-child { text-align: start; }

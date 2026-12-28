@@ -8,7 +8,7 @@ publish = false
 csv = "1.3"
 dioxus = { version = "=0.8.0-alpha.4", features = ["web"] }
 gloo-timers = { version = "0.3", features = ["futures"] }
-indexed_db_futures = { version = "0.6.4", features = ["serde"] }
+indexed_db_futures = { version = "0.6.4", features = ["serde", "version-change"] }
 js-sys = "0.3"
 serde = { version = "1", features = ["derive"] }
 wasm-bindgen = "0.2"

@@ -6,6 +6,8 @@ Private project, not affiliated with AIDA Cruises.
 
 - Dioxus (Rust, WebAssembly), data in IndexedDB on the device, no server.
 - A service worker caches the whole app. "Protokoll" shows "Offline bereit" once it works without a network.
+- "Kosten" charts three running totals: every drink paid separately, and ALL IN and FUN with their price plus what they
+  do not cover.
 - "Daten teilen" exports the log joined with current prices, and the catalog including corrections, as CSV.
 
 ## Install before the cruise

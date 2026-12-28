@@ -6,12 +6,18 @@ use indexed_db_futures::{database::Database, prelude::*, primitive::TryToJs, tra
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 
 use crate::catalog::{Correction, Entry, Item};
+use crate::costs::Prices;
 
 const DB_NAME: &str = "aida-drinks";
 const LOG: &str = "log";
 const FAVORITES: &str = "favorites";
 const CORRECTIONS: &str = "corrections";
 const OWN_DRINKS: &str = "own_drinks";
+const SETTINGS: &str = "settings";
+
+/// Raise this when a store is added. Existing stores and their data are kept.
+const VERSION: u8 = 2;
+const STORES: [&str; 5] = [LOG, FAVORITES, CORRECTIONS, OWN_DRINKS, SETTINGS];
 
 #[derive(Clone, PartialEq, Debug, Serialize, Deserialize)]
 pub struct Favorite {
@@ -27,6 +33,13 @@ pub struct Data {
     pub favorites: Vec<Favorite>,
     pub corrections: Vec<Correction>,
     pub own: Vec<Item>,
+    pub package_prices: Prices,
+}
+
+#[derive(Serialize, Deserialize)]
+struct Settings {
+    id: String,
+    package_prices: Prices,
 }
 
 type Result<T> = std::result::Result<T, String>;
@@ -41,9 +54,10 @@ pub struct Store(Rc<Database>);
 impl Store {
     pub async fn open() -> Result<Self> {
         let db = Database::open(DB_NAME)
-            .with_version(1u8)
+            .with_version(VERSION)
             .with_on_upgrade_needed(|_, db| {
-                for name in [LOG, FAVORITES, CORRECTIONS, OWN_DRINKS] {
+                let existing: Vec<String> = db.object_store_names().collect();
+                for name in STORES.into_iter().filter(|name| !existing.iter().any(|e| e == name)) {
                     db.create_object_store(name).with_key_path("id".into()).build()?;
                 }
                 Ok(())
@@ -51,6 +65,15 @@ impl Store {
             .await
             .map_err(text)?;
         Ok(Self(Rc::new(db)))
+    }
+
+    /// Resolves when a newer version of the app in another window needs the database, after letting go of it.
+    /// Without this the other window could not upgrade the storage.
+    pub async fn replaced(&self) -> Result<()> {
+        let mut changes = self.0.version_changes().map_err(text)?;
+        changes.recv().await;
+        Database::clone(&self.0).close();
+        Ok(())
     }
 
     pub async fn load(&self) -> Result<Data> {
@@ -61,6 +84,7 @@ impl Store {
             favorites,
             corrections: self.all(CORRECTIONS).await?,
             own: self.all(OWN_DRINKS).await?,
+            package_prices: self.all::<Settings>(SETTINGS).await?.pop().map(|s| s.package_prices).unwrap_or_default(),
         })
     }
 
@@ -94,6 +118,10 @@ impl Store {
 
     pub async fn delete_own(&self, id: &str) -> Result<()> {
         self.delete(OWN_DRINKS, id.to_string()).await
+    }
+
+    pub async fn put_package_prices(&self, package_prices: Prices) -> Result<()> {
+        self.put(SETTINGS, &Settings { id: "settings".into(), package_prices }).await
     }
 
     async fn all<T: DeserializeOwned + 'static>(&self, name: &str) -> Result<Vec<T>> {

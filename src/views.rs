@@ -3,7 +3,8 @@ use dioxus::prelude::*;
 use crate::app::{Boot, Offline, use_app, use_app_provider};
 use crate::browser;
 use crate::catalog::{Coverage, Entry, Group, Item};
-use crate::categories::{CATEGORIES, PLUS, SEARCH, STAR};
+use crate::categories::{CATEGORIES, CHART, PLUS, SEARCH, STAR};
+use crate::cost_page::CostPage;
 use crate::editor::Editor;
 use crate::route::{NEW_DRINK, Page};
 
@@ -16,7 +17,13 @@ pub fn Root() -> Element {
     let route = app.route.read().clone();
     let boot = app.boot.read().clone();
     match boot {
-        Boot::Loading => return rsx! { Header { title: "Bordgetränke" } },
+        Boot::Loading => {
+            return rsx! {
+                Header { title: "Bordgetränke" }
+                // Another window on an older version can block the storage upgrade.
+                p { class: "empty late", "Lädt noch. Falls es dabei bleibt, schließe andere Fenster mit dieser App." }
+            };
+        }
         Boot::Failed(error) => {
             return rsx! {
                 Header { title: "Bordgetränke" }
@@ -31,15 +38,16 @@ pub fn Root() -> Element {
     rsx! {
         match route.page {
             Page::Home => rsx! { Home {} },
-            Page::Category(c) if c < CATEGORIES.len() => rsx! { CategoryPage { key: "{c}", index: c } },
-            Page::Section(c, s) if c < CATEGORIES.len() => rsx! { SectionPage { key: "{c}-{s}", index: c, section: s } },
+            Page::Category(c) if c < CATEGORIES.len() => rsx! { CategoryPage { index: c } },
+            Page::Section(c, s) if c < CATEGORIES.len() => rsx! { SectionPage { index: c, section: s } },
             Page::Search => rsx! { SearchPage {} },
             Page::Log => rsx! { LogPage {} },
+            Page::Costs => rsx! { CostPage {} },
             _ => rsx! { Home {} },
         }
         if let Some(id) = route.editor {
             // No toast here, it would cover the save button.
-            Editor { key: "{id}", id: id.clone() }
+            Editor { id }
         } else {
             ToastBar {}
         }
@@ -59,7 +67,7 @@ pub fn Icon(content: &'static str) -> Element {
 }
 
 #[component]
-fn Header(title: String, #[props(default)] category: Option<usize>) -> Element {
+pub fn Header(title: String, #[props(default)] category: Option<usize>) -> Element {
     let app = use_app();
     let look = category.map(|c| &CATEGORIES[c]);
     let class = if look.is_some_and(|c| c.light) { "top light" } else { "top" };
@@ -103,9 +111,13 @@ fn Home() -> Element {
                         b { "{category.label}" }
                     }
                 }
-                button { class: "tile wide", onclick: move |_| app.open(Page::Search),
+                button { class: "tile tool", onclick: move |_| app.open(Page::Search),
                     Icon { content: SEARCH }
                     b { "Suche" }
+                }
+                button { class: "tile tool", onclick: move |_| app.open(Page::Costs),
+                    Icon { content: CHART }
+                    b { "Kosten" }
                 }
                 button { class: "tile plain", onclick: move |_| app.open_editor(NEW_DRINK),
                     Icon { content: PLUS }
@@ -228,7 +240,7 @@ fn EditHint() -> Element {
 
 /// Bottom bar within reach of the thumb.
 #[component]
-fn BackBar(#[props(default)] home: bool, #[props(default)] edit: bool) -> Element {
+pub fn BackBar(#[props(default)] home: bool, #[props(default)] edit: bool) -> Element {
     let mut app = use_app();
     let editing = *app.editing.read();
     rsx! {

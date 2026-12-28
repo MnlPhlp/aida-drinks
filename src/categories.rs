@@ -46,6 +46,7 @@ const CUP: &str = r#"<path d="M7 17h28v13a11 11 0 0 1-11 11h-6A11 11 0 0 1 7 30z
 const TO_GO: &str = r#"<path d="M12 14h24l-3 29H15z" opacity=".55"/><path d="M10 9h28v5H10zM14 5h20v4H14z"/><path d="M13 21h22l-1 11H14z"/>"#;
 pub const SEARCH: &str =
     r#"<path d="M20 5a15 15 0 1 0 9 27l10 10 4-4-10-10A15 15 0 0 0 20 5zm0 5a10 10 0 1 1 0 20 10 10 0 0 1 0-20z"/>"#;
+pub const CHART: &str = r#"<path d="M6 6h5v31h31v5H6z"/><path d="M15 29l8-9 7 5 9-14 4 3-12 18-7-5-6 6z"/>"#;
 pub const PLUS: &str = r#"<path d="M21 8h6v13h13v6H27v13h-6V27H8v-6h13z"/>"#;
 pub const STAR: &str =
     r#"<path d="M24 5l5.8 12.2 13.2 1.7-9.7 9.2 2.5 13.200L24 34.8 12.2 41.300l2.5-13.200L5 18.900l13.2-1.700z"/>"#;

@@ -8,6 +8,7 @@ use gloo_timers::future::TimeoutFuture;
 
 use crate::browser;
 use crate::catalog::{Catalog, Correction, DRINKS_CSV, Entry, Group, Item, drinks_csv, log_csv, parse_drinks};
+use crate::costs::{Plan, Prices};
 use crate::route::{Page, Route};
 use crate::store::{Data, Favorite, Store};
 
@@ -42,6 +43,8 @@ pub struct App {
     own: Signal<Vec<Item>>,
     favorites: Signal<Vec<Favorite>>,
     pub log: Signal<Vec<Entry>>,
+    /// What the packages cost for the whole trip.
+    pub prices: Signal<Prices>,
     pub catalog: Memo<Catalog>,
     pub boot: Signal<Boot>,
     pub route: Signal<Route>,
@@ -62,6 +65,7 @@ pub fn use_app_provider() -> App {
         catalog,
         favorites: use_signal(Vec::new),
         log: use_signal(Vec::new),
+        prices: use_signal(Prices::default),
         boot: use_signal(|| Boot::Loading),
         route: use_signal(browser::route),
         toast: use_signal(|| None),
@@ -79,11 +83,18 @@ pub fn use_app_provider() -> App {
         spawn(async move {
             match boot().await {
                 Ok((store, data)) => {
+                    let watched = store.clone();
+                    spawn(async move {
+                        if watched.replaced().await.is_ok() {
+                            browser::reload();
+                        }
+                    });
                     app.store.set(Some(store));
                     app.log.set(data.log);
                     app.favorites.set(data.favorites);
                     app.corrections.set(data.corrections);
                     app.own.set(data.own);
+                    app.prices.set(data.package_prices);
                     app.boot.set(Boot::Ready);
                 }
                 Err(e) => app.boot.set(Boot::Failed(e)),
@@ -251,6 +262,16 @@ impl App {
             store.delete_own(&id).await?;
             app.own.write().retain(|i| i.id != id);
             app.say("Gelöscht", None);
+            Ok(())
+        });
+    }
+
+    pub fn set_package_price(self, plan: Plan, cents: Option<u32>) {
+        let mut prices = *self.prices.peek();
+        prices.set(plan, cents);
+        self.write(move |mut app, store| async move {
+            store.put_package_prices(prices).await?;
+            app.prices.set(prices);
             Ok(())
         });
     }

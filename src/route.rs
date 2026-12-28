@@ -10,6 +10,7 @@ pub enum Page {
     Section(usize, usize),
     Search,
     Log,
+    Costs,
 }
 
 #[derive(Clone, PartialEq, Debug, Default)]
@@ -33,6 +34,7 @@ impl Route {
         let page = match parts[..] {
             ["suche"] => Page::Search,
             ["protokoll"] => Page::Log,
+            ["kosten"] => Page::Costs,
             ["k", c] => c.parse().map(Page::Category).unwrap_or_default(),
             ["k", c, s] => match (c.parse(), s.parse()) {
                 (Ok(c), Ok(s)) => Page::Section(c, s),
@@ -50,6 +52,7 @@ impl Route {
             Page::Section(c, s) => format!("k-{c}-{s}"),
             Page::Search => "suche".into(),
             Page::Log => "protokoll".into(),
+            Page::Costs => "kosten".into(),
         };
         match &self.editor {
             Some(id) => format!("{page}!{id}"),
@@ -70,7 +73,7 @@ mod tests {
 
     #[test]
     fn hash_round_trip() {
-        for page in [Page::Home, Page::Category(3), Page::Section(4, 12), Page::Search, Page::Log] {
+        for page in [Page::Home, Page::Category(3), Page::Section(4, 12), Page::Search, Page::Log, Page::Costs] {
             for editor in [None, Some("coca-cola-02-l".to_string())] {
                 let route = Route { page: page.clone(), editor };
                 assert_eq!(Route::parse(&format!("#{}", route.hash())), route);
